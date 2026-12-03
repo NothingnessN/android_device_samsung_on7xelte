@@ -27,6 +27,14 @@ PRODUCT_COPY_FILES += \
 # include splitted configs
 -include $(LOCAL_PATH)/product/*.mk
 
+# Keep the on7xelte BSP copies ahead of the common vendor for these libraries.
+PRODUCT_COPY_FILES += \
+    vendor/samsung/on7xelte/proprietary/lib/libfimg.so:system/lib/libfimg.so \
+    vendor/samsung/on7xelte/proprietary/lib/libhdmi.so:system/lib/libhdmi.so \
+    vendor/samsung/on7xelte/proprietary/lib/libhwcutils.so:system/lib/libhwcutils.so \
+    vendor/samsung/on7xelte/proprietary/lib/libion_exynos.so:system/lib/libion_exynos.so \
+    vendor/samsung/on7xelte/proprietary/lib/libmpp.so:system/lib/libmpp.so
+
 # Inherit from Exynos7870-common
 $(call inherit-product, device/samsung/exynos7870-common/device-common.mk)
 
