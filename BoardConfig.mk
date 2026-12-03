@@ -24,6 +24,11 @@ LOCAL_PATH := device/samsung/on7xelte
 # inherit the splitted configs
 -include $(LOCAL_PATH)/board/*.mk
 
+# Halium boot image: match the Samsung bootloader expectation. The normal
+# boot/recovery rules in hardware/samsung/mkbootimg.mk always append
+# SEANDROIDENFORCE, so halium-boot must do the same.
+BOOT_RAMDISK_SEANDROIDENFORCE := true
+
 # Init
 TARGET_INIT_VENDOR_LIB := libinit_sec
 
